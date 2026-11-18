@@ -22,9 +22,9 @@ Repo: github.com/Rodri1923/presupuestador. Migraciones en `supabase/migrations/`
 3. Configuración (una vez): datos de la empresa, logo, tarifas, valores por defecto, lista de materiales. La primera vez va directo acá.
 
 ## Estado (18/11)
-- Hecho: esqueleto, base Supabase, login/recuperar clave/primera vez, tests + deploy, pantalla Configuración (empresa, tarifas, viáticos, IVA, validez, condiciones).
-- Próximo: lista de materiales dentro de Configuración.
-- Después: Inicio real, Armar presupuesto + vista previa, PDF y Word en el navegador, demo pública con datos de ejemplo, README completo con capturas.
+- Hecho: esqueleto, base Supabase, login/recuperar clave/primera vez, tests + deploy, pantalla Configuración (empresa, tarifas, viáticos, IVA, validez, condiciones), lista de materiales en Configuración.
+- Próximo: Inicio real (lista de presupuestos + "Nuevo presupuesto").
+- Después: Armar presupuesto + vista previa, PDF y Word en el navegador, demo pública con datos de ejemplo, README completo con capturas.
 - Versión 2: nivel de detalle del PDF, historial con buscador.
 
 ## Decisiones de diseño (mandan sobre todo)

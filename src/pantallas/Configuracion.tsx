@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import CampoNumero from '../componentes/CampoNumero';
+import ListaMateriales from '../componentes/ListaMateriales';
 import { cargarEmpresa, guardarEmpresa, type DatosEditables } from '../lib/empresa';
 import { iniciales } from '../lib/iniciales';
 import { mensajeDeError } from '../lib/errores';
@@ -166,6 +167,9 @@ export default function Configuracion({ empresaId, primeraVez, alTerminar }: Pro
           </button>
         </div>
       </form>
+
+      {/* La primera vez no se muestra: la lista arranca vacía y se arma sola al presupuestar */}
+      {!primeraVez && <div className="formulario"><ListaMateriales empresaId={empresaId} /></div>}
     </main>
   );
 }
