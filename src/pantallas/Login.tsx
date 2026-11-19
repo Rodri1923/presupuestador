@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { supabase } from '../lib/supabase';
 import { mensajeDeError } from '../lib/errores';
+import { entrarALaDemo } from '../lib/sesion';
 
 export default function Login() {
   const [modo, setModo] = useState<'entrar' | 'olvide'>('entrar');
@@ -16,6 +17,16 @@ export default function Login() {
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: clave });
     if (error) setError(mensajeDeError(error));
     setEnviando(false);
+  }
+
+  async function probar() {
+    setError(''); setEnviando(true);
+    try {
+      await entrarALaDemo(); // App arma la sanitaria de ejemplo al ver la sesión
+    } catch (err) {
+      setError(mensajeDeError(err));
+      setEnviando(false);
+    }
   }
 
   async function pedirLink(e: FormEvent) {
@@ -60,6 +71,15 @@ export default function Login() {
           onClick={() => { setModo(olvide ? 'entrar' : 'olvide'); setError(''); setOk(''); }}>
           {olvide ? 'Volver a entrar' : 'Me olvidé la contraseña'}
         </button>
+
+        {!olvide && (
+          <div className="probar">
+            <p>¿No tenés cuenta? Mirá cómo funciona con una sanitaria de ejemplo.</p>
+            <button type="button" className="boton secundario" onClick={probar} disabled={enviando}>
+              Probar sin cuenta
+            </button>
+          </div>
+        )}
       </form>
     </main>
   );

@@ -139,3 +139,12 @@ p { margin: 0 0 1rem; }
 .boton.peligro { background: var(--error); }
 .enlace.peligro { color: var(--error); margin-top: 0.25rem; }
 .boton.peligro:hover { background: #8f1c13; }
+
+/* Demo: probar sin cuenta */
+.franja-demo {
+  background: #fff8db; color: #6b5300; border-bottom: 1px solid #f0dc8c;
+  padding: 0.5rem 1rem; font-size: 0.9rem; text-align: center;
+}
+.franja-demo + .centrado { min-height: calc(100vh - 3rem); }
+.probar { border-top: 1px solid var(--borde); margin-top: 1rem; padding-top: 1.25rem; }
+.probar p { color: var(--suave); font-size: 0.95rem; }

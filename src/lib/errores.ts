@@ -9,6 +9,8 @@ export function mensajeDeError(error: unknown): string {
     return 'La contraseña nueva tiene que ser distinta de la anterior.';
   if (m.includes('rate limit') || m.includes('too many'))
     return 'Hubo demasiados intentos. Esperá unos minutos y probá de nuevo.';
+  if (m.includes('anonymous sign-ins are disabled'))
+    return 'La prueba sin cuenta no está disponible ahora. Probá más tarde.';
   if (m.includes('failed to fetch') || m.includes('network'))
     return 'No hay conexión a internet. Revisá la conexión y probá de nuevo.';
   return 'Algo salió mal. Probá de nuevo en un momento.';

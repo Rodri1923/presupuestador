@@ -34,3 +34,16 @@ export async function buscarEmpresaId(userId: string): Promise<string | null> {
   if (error) throw error;
   return data?.empresa_id ?? null;
 }
+
+/** Entra sin cuenta, para probar con datos de ejemplo. */
+export async function entrarALaDemo(): Promise<void> {
+  const { error } = await supabase.auth.signInAnonymously();
+  if (error) throw error;
+}
+
+/** Arma (o devuelve, si ya existe) la sanitaria de ejemplo del usuario sin cuenta. */
+export async function crearDemo(): Promise<string> {
+  const { data, error } = await supabase.rpc('crear_demo');
+  if (error) throw error;
+  return data as string;
+}
