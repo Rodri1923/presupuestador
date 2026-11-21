@@ -10,6 +10,7 @@ describe('mensajeDeError', () => {
   });
   it('avisa si la demo está apagada', () => {
     expect(mensajeDeError(new Error('Anonymous sign-ins are disabled'))).toMatch(/sin cuenta no está disponible/);
+    expect(mensajeDeError(new Error('Signups not allowed for this instance'))).toMatch(/sin cuenta no está disponible/);
   });
   it('da un mensaje genérico para lo desconocido', () => {
     expect(mensajeDeError('xyz')).toMatch(/Algo salió mal/);
