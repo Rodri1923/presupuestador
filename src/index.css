@@ -148,3 +148,29 @@ p { margin: 0 0 1rem; }
 .franja-demo + .centrado { min-height: calc(100vh - 3rem); }
 .probar { border-top: 1px solid var(--borde); margin-top: 1rem; padding-top: 1.25rem; }
 .probar p { color: var(--suave); font-size: 0.95rem; }
+
+/* Inicio */
+.logo-circulo.chico { width: 40px; height: 40px; font-size: 0.95rem; }
+.barra-acciones { margin-left: auto; display: flex; gap: 1rem; }
+.boton.grande { min-height: 64px; font-size: 1.15rem; margin-bottom: 1rem; }
+.vacio { text-align: center; padding: 2rem 1.25rem; }
+.vacio .ayuda { margin: 0; }
+.presupuestos { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.75rem; }
+.presupuesto {
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 0.9rem 1.1rem;
+}
+.presupuesto-arriba { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.95rem; }
+.presupuesto-arriba .numero { font-weight: 700; color: var(--azul); }
+.presupuesto-abajo {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem;
+  margin-top: 0.25rem;
+}
+.cliente { display: grid; min-width: 0; }
+.cliente strong, .cliente span { overflow-wrap: anywhere; }
+.cliente span { font-size: 0.95rem; }
+.total, .numero, .fecha-p { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.total { font-weight: 700; font-size: 1.1rem; margin-left: auto; }
+@media (max-width: 420px) {
+  .barra h1 { font-size: 1.15rem; }
+  .barra-acciones { gap: 0.75rem; }
+}

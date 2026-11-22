@@ -6,12 +6,13 @@ import NuevaClave from './pantallas/NuevaClave';
 import PrimeraVez from './pantallas/PrimeraVez';
 import Configuracion from './pantallas/Configuracion';
 import Inicio from './pantallas/Inicio';
+import ArmarPresupuesto from './pantallas/ArmarPresupuesto';
 
 function Cargando() {
   return <main className="centrado"><p className="subtitulo">Cargando…</p></main>;
 }
 
-type Pantalla = 'inicio' | 'configuracion' | 'configuracion-primera-vez';
+type Pantalla = 'inicio' | 'armar' | 'configuracion' | 'configuracion-primera-vez';
 
 export default function App() {
   const { sesion, cargando, recuperando, terminarRecuperacion } = useSesion();
@@ -47,10 +48,12 @@ export default function App() {
   else if (error) contenido = <main className="centrado"><div className="aviso error">{error}</div></main>;
   else if (!actual) contenido = <Cargando />;
   else if (!empresaId) contenido = <PrimeraVez alCrear={crearEmpresa} />;
+  else if (pantalla === 'armar') contenido = <ArmarPresupuesto alVolver={() => setPantalla('inicio')} />;
   else if (pantalla !== 'inicio')
     contenido = <Configuracion empresaId={empresaId} primeraVez={pantalla === 'configuracion-primera-vez'}
       alTerminar={() => setPantalla('inicio')} />;
-  else contenido = <Inicio abrirConfiguracion={() => setPantalla('configuracion')} />;
+  else contenido = <Inicio empresaId={empresaId} nuevoPresupuesto={() => setPantalla('armar')}
+    abrirConfiguracion={() => setPantalla('configuracion')} />;
 
   if (!demo) return contenido;
   return (
