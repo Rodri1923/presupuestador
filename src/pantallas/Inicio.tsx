@@ -10,10 +10,11 @@ import { formatearNumero, listarPresupuestos, type ResumenPresupuesto } from '..
 interface Props {
   empresaId: string;
   nuevoPresupuesto: () => void;
+  abrirPresupuesto: (id: string) => void;
   abrirConfiguracion: () => void;
 }
 
-export default function Inicio({ empresaId, nuevoPresupuesto, abrirConfiguracion }: Props) {
+export default function Inicio({ empresaId, nuevoPresupuesto, abrirPresupuesto, abrirConfiguracion }: Props) {
   const [empresa, setEmpresa] = useState<string>();
   const [lista, setLista] = useState<ResumenPresupuesto[]>();
   const [error, setError] = useState('');
@@ -37,18 +38,20 @@ export default function Inicio({ empresaId, nuevoPresupuesto, abrirConfiguracion
     contenido = (
       <ul className="presupuestos">
         {lista.map((p) => (
-          <li key={p.id} className="presupuesto">
-            <div className="presupuesto-arriba">
-              <span className="numero">N° {formatearNumero(p.numero)}</span>
-              <span className="suave fecha-p">{formatearFecha(p.fecha)}</span>
-            </div>
-            <div className="presupuesto-abajo">
-              <div className="cliente">
-                <strong>{p.cliente_nombre.trim() || 'Sin nombre de cliente'}</strong>
-                {p.descripcion && <span className="suave">{p.descripcion}</span>}
-              </div>
-              <span className="total">$ {formatearPesos(p.total)}</span>
-            </div>
+          <li key={p.id}>
+            <button type="button" className="presupuesto" onClick={() => abrirPresupuesto(p.id)}>
+              <span className="presupuesto-arriba">
+                <span className="numero">N° {formatearNumero(p.numero)}</span>
+                <span className="suave fecha-p">{formatearFecha(p.fecha)}</span>
+              </span>
+              <span className="presupuesto-abajo">
+                <span className="cliente">
+                  <strong>{p.cliente_nombre.trim() || 'Sin nombre de cliente'}</strong>
+                  {p.descripcion && <span className="suave">{p.descripcion}</span>}
+                </span>
+                <span className="total">$ {formatearPesos(p.total)}</span>
+              </span>
+            </button>
           </li>
         ))}
       </ul>
