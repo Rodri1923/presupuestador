@@ -140,9 +140,9 @@ export default function ArmarPresupuesto({ empresaId, apertura, alVolver, alAbri
     alVolver();
   }
 
-  const [descargando, setDescargando] = useState<'PDF'>();
+  const [descargando, setDescargando] = useState<'PDF' | 'Word'>();
   const [errorDescarga, setErrorDescarga] = useState('');
-  async function descargar(tipo: 'PDF') {
+  async function descargar(tipo: 'PDF' | 'Word') {
     if (!b || !empresa) return;
     setDescargando(tipo);
     setErrorDescarga('');
@@ -153,8 +153,10 @@ export default function ArmarPresupuesto({ empresaId, apertura, alVolver, alAbri
         return;
       }
       const hoja = armarHoja(b, empresa, numeroRef.current);
-      const archivo = await (await import('../lib/pdf')).crearPdf(hoja, iniciales(empresa.nombre));
-      bajarArchivo(archivo, `${nombreArchivo(hoja)}.pdf`);
+      const archivo = tipo === 'PDF'
+        ? await (await import('../lib/pdf')).crearPdf(hoja, iniciales(empresa.nombre))
+        : await (await import('../lib/word')).crearWord(hoja);
+      bajarArchivo(archivo, `${nombreArchivo(hoja)}.${tipo === 'PDF' ? 'pdf' : 'docx'}`);
     } catch {
       setErrorDescarga(`No se pudo armar el ${tipo}. Probá de nuevo.`);
     } finally {
@@ -267,6 +269,8 @@ export default function ArmarPresupuesto({ empresaId, apertura, alVolver, alAbri
   const descargas = (
     <div className="descargas">
       <div className="botones-descarga">
+        <button type="button" className="boton secundario" disabled={!!descargando || !tieneAlgo(b)}
+          onClick={() => descargar('Word')}>{descargando === 'Word' ? 'Armando…' : 'Descargar Word'}</button>
         <button type="button" className="boton" disabled={!!descargando || !tieneAlgo(b)}
           onClick={() => descargar('PDF')}>{descargando === 'PDF' ? 'Armando…' : 'Descargar PDF'}</button>
       </div>
