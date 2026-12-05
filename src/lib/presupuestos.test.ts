@@ -14,6 +14,10 @@ describe('presupuestos', () => {
     expect(subtotal([{ cantidad: '2.5', precio_unitario: '18.50' }, { cantidad: 3, precio_unitario: 100 }])).toBe(346.25);
     expect(subtotal([])).toBe(0);
   });
+  it('en mano de obra multiplica por las personas', () => {
+    expect(subtotal([{ cantidad: '4', precio_unitario: '3200', personas: 2 }, { cantidad: 1, precio_unitario: 100, personas: null }]))
+      .toBe(25700);
+  });
   it('suma el IVA y redondea a centésimos', () => {
     expect(totalConIva([{ cantidad: 1, precio_unitario: 1000 }], 22)).toBe(1220);
     expect(totalConIva([{ cantidad: 3, precio_unitario: 33.33 }], 22)).toBe(121.99);

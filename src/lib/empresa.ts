@@ -56,3 +56,13 @@ export async function guardarEmpresa(id: string, datos: DatosEditables): Promise
   }).eq('id', id);
   if (error) throw error;
 }
+
+/** Campos que se pueden cambiar sueltos desde un presupuesto ("¿Guardar este precio? Para siempre") */
+export type CampoTarifa =
+  'oficial_dia' | 'oficial_hora' | 'medio_oficial_dia' | 'medio_oficial_hora' | 'peon_dia' | 'peon_hora' |
+  'precio_km' | 'precio_comida';
+
+export async function guardarTarifa(id: string, campo: CampoTarifa, valor: number): Promise<void> {
+  const { error } = await supabase.from('empresas').update({ [campo]: valor }).eq('id', id);
+  if (error) throw error;
+}
