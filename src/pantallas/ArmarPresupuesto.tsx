@@ -15,6 +15,9 @@ import { cargarPresupuesto, crearPresupuesto, formatearNumero, guardarPresupuest
 import { fechaLocal, formatearFecha } from '../lib/fechas';
 import { formatearPesos } from '../lib/numeros';
 import { mensajeDeError } from '../lib/errores';
+import { armarHoja, nombreArchivo } from '../lib/hoja';
+import { iniciales } from '../lib/iniciales';
+import { bajarArchivo } from '../lib/descargar';
 
 /** Cómo se abre: uno guardado, uno nuevo, o la copia con precios de hoy de otro */
 export type Apertura = { id: string } | { nuevo: true } | { copia: Borrador; copiaDe: string };
@@ -64,6 +67,7 @@ export default function ArmarPresupuesto({ empresaId, apertura, alVolver, alAbri
   const idRef = useRef<string | null>('id' in apertura ? apertura.id : null);
   const copiaDe = 'copiaDe' in apertura ? apertura.copiaDe : undefined;
   const guardadoRef = useRef('');
+  const numeroRef = useRef<number>(undefined); // para descargar justo después de guardar, sin esperar a React
   const cola = useRef<Promise<boolean>>(Promise.resolve(true));
 
   useEffect(() => {
@@ -76,6 +80,7 @@ export default function ArmarPresupuesto({ empresaId, apertura, alVolver, alAbri
         if (g) {
           inicial = desdeGuardado(g.fila, g.items, e);
           setNumero(g.numero);
+          numeroRef.current = g.numero;
           guardadoRef.current = foto(inicial);
         } else if ('copia' in apertura) inicial = apertura.copia;
         else inicial = nuevoBorrador(e, fechaLocal());
@@ -95,6 +100,7 @@ export default function ArmarPresupuesto({ empresaId, apertura, alVolver, alAbri
         if (!idRef.current) {
           const nuevo = await crearPresupuesto(empresaId, copiaDe);
           idRef.current = nuevo.id;
+          numeroRef.current = nuevo.numero;
           setNumero(nuevo.numero);
         }
         await guardarPresupuesto(idRef.current, borrador);
@@ -132,6 +138,28 @@ export default function ArmarPresupuesto({ empresaId, apertura, alVolver, alAbri
       return;
     }
     alVolver();
+  }
+
+  const [descargando, setDescargando] = useState<'PDF'>();
+  const [errorDescarga, setErrorDescarga] = useState('');
+  async function descargar(tipo: 'PDF') {
+    if (!b || !empresa) return;
+    setDescargando(tipo);
+    setErrorDescarga('');
+    try {
+      // Primero se guarda, así sale con su número
+      if (!(await guardar(b))) {
+        setErrorDescarga('No se pudo guardar, así que todavía no se puede descargar. Revisá la conexión.');
+        return;
+      }
+      const hoja = armarHoja(b, empresa, numeroRef.current);
+      const archivo = await (await import('../lib/pdf')).crearPdf(hoja, iniciales(empresa.nombre));
+      bajarArchivo(archivo, `${nombreArchivo(hoja)}.pdf`);
+    } catch {
+      setErrorDescarga(`No se pudo armar el ${tipo}. Probá de nuevo.`);
+    } finally {
+      setDescargando(undefined);
+    }
   }
 
   if (errorCarga) return <main className="centrado"><div className="aviso error">{errorCarga}</div></main>;
@@ -235,6 +263,17 @@ export default function ArmarPresupuesto({ empresaId, apertura, alVolver, alAbri
     id: k, value: b[k],
     onChange: (e: { target: { value: string } }) => cambiar((c) => { c[k] = e.target.value; }),
   });
+
+  const descargas = (
+    <div className="descargas">
+      <div className="botones-descarga">
+        <button type="button" className="boton" disabled={!!descargando || !tieneAlgo(b)}
+          onClick={() => descargar('PDF')}>{descargando === 'PDF' ? 'Armando…' : 'Descargar PDF'}</button>
+      </div>
+      {!tieneAlgo(b) && <p className="ayuda">Cargá el nombre del cliente o algún material para poder descargarlo.</p>}
+      {errorDescarga && <div className="aviso error" role="alert">{errorDescarga}</div>}
+    </div>
+  );
 
   let contenido;
   if (paso === 0) contenido = (
@@ -374,6 +413,7 @@ export default function ArmarPresupuesto({ empresaId, apertura, alVolver, alAbri
           onChange={(e) => cambiar((c) => { c.condiciones = e.target.value; })} />
       </div>
       <div className="gran-total"><span>Total del presupuesto</span><strong>$ {formatearPesos(t.total)}</strong></div>
+      {descargas}
     </>
   );
 
@@ -450,6 +490,7 @@ export default function ArmarPresupuesto({ empresaId, apertura, alVolver, alAbri
         </section>
 
         <section className="armar-derecha" aria-label="Vista previa">
+          {descargas}
           <p className="etiqueta-hoja">Vista previa · así sale el PDF</p>
           <HojaPresupuesto b={b} empresa={empresa} numero={numero} />
         </section>
