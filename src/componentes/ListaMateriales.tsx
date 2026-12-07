@@ -2,9 +2,10 @@ import { useEffect, useState, type FormEvent } from 'react';
 import CampoNumero from './CampoNumero';
 import { formatearPesos } from '../lib/numeros';
 import { mensajeDeError } from '../lib/errores';
+import { fechaLocal, formatearFecha, precioViejo } from '../lib/fechas';
 import {
-  UNIDADES, actualizarMaterial, borrarMaterial, crearMaterial, fechaLocal, formatearFecha,
-  listarMateriales, mismoMaterial, ordenarMateriales, precioViejo, type DatosMaterial, type Material,
+  UNIDADES, actualizarMaterial, borrarMaterial, crearMaterial,
+  listarMateriales, mismoMaterial, ordenarMateriales, type DatosMaterial, type Material,
 } from '../lib/materiales';
 
 /** A partir de cuántos materiales aparece el buscador */
