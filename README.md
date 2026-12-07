@@ -4,7 +4,7 @@
 
 App web para armar presupuestos de sanitaria paso a paso, con la hoja a la vista mientras se completa y descarga en PDF o Word.
 
-**[Probala sin cuenta →](https://rodri1923.github.io/presupuestador/)** (botón “Probar sin cuenta”: carga una sanitaria de ejemplo que se borra sola al día siguiente)
+**[Probala sin cuenta →](https://rodri1923.github.io/presupuestador/?demo)** (abre una sanitaria de ejemplo que funciona entera en tu navegador: lo que cambies queda solo ahí)
 
 ![Armando un presupuesto: cliente, materiales y mano de obra, con la hoja actualizándose al lado](docs/armar.gif)
 
@@ -38,6 +38,7 @@ Por eso la app tiene que poder usarla alguien que casi no usa la computadora: bo
 - **Seguridad en la base, no en la app.** Cada tabla tiene RLS por empresa (dueño y empleado ven lo mismo, nadie más). Las funciones que necesitan saltarse la RLS (numeración, crear empresa, demo) están cerradas para el rol `anon`.
 - **Guardar en una sola transacción.** `guardar_presupuesto` actualiza los datos y reemplaza todos los renglones juntos: si se corta internet a mitad de camino no queda un presupuesto a medias.
 - **Números a la uruguaya.** Se escribe `1.500` o `18,50` y se lee bien (`leerNumero`); la fecha de los presupuestos se manda desde el navegador porque la base está en UTC y de noche daba el día siguiente.
+- **Demo sin servidor.** “Probar sin cuenta” no toca la base: `src/lib/demo.ts` imita la parte del cliente de Supabase que usa la app y guarda los datos en el navegador. Así el link funciona aunque el proyecto de Supabase esté pausado (el plan gratis lo pausa sin uso), y las mismas funciones de la app tienen tests contra esa demo.
 - **Liviana al abrir.** jsPDF y docx se cargan recién al tocar “Descargar”.
 - **Costo cero:** GitHub Pages para la app y el plan gratis de Supabase para la base y el login. Las cuentas son solo por invitación.
 
