@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSesion, buscarEmpresaId, crearDemo } from './lib/sesion';
+import { reiniciarDemo } from './lib/supabase';
 import { mensajeDeError } from './lib/errores';
 import Login from './pantallas/Login';
 import NuevaClave from './pantallas/NuevaClave';
@@ -67,7 +68,8 @@ export default function App() {
   return (
     <>
       <div className="franja-demo" role="note">
-        Estás probando con una sanitaria de ejemplo. Tocá y cambiá lo que quieras: se borra solo en un día.
+        Estás probando con una sanitaria de ejemplo. Tocá y cambiá lo que quieras: queda solo en este navegador.{' '}
+        <button type="button" className="enlace-chico" onClick={reiniciarDemo}>Volver al ejemplo original</button>
       </div>
       {contenido}
     </>

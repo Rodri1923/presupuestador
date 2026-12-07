@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { supabase } from './supabase';
+import { entrarAModoDemo, supabase } from './supabase';
 
 /**
  * Estado de la sesión:
@@ -35,13 +35,12 @@ export async function buscarEmpresaId(userId: string): Promise<string | null> {
   return data?.empresa_id ?? null;
 }
 
-/** Entra sin cuenta, para probar con datos de ejemplo. */
+/** Entra sin cuenta, para probar con datos de ejemplo (en el navegador, sin servidor). */
 export async function entrarALaDemo(): Promise<void> {
-  const { error } = await supabase.auth.signInAnonymously();
-  if (error) throw error;
+  entrarAModoDemo();
 }
 
-/** Arma (o devuelve, si ya existe) la sanitaria de ejemplo del usuario sin cuenta. */
+/** Arma (o devuelve, si ya existe) la sanitaria de ejemplo. */
 export async function crearDemo(): Promise<string> {
   const { data, error } = await supabase.rpc('crear_demo');
   if (error) throw error;
